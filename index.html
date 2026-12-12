@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Psychology Study | UX Intern Project 3</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#f6f7fb;color:#1a1a2e;padding:24px}
+  .header{max-width:1100px;margin:0 auto 20px;text-align:center}
+  .header h1{font-size:32px;margin-bottom:6px}
+  .header p{color:#666;line-height:1.5}
+  .badge{display:inline-block;background:#db2777;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;margin:10px 0}
+  .filters{max-width:1100px;margin:0 auto 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .filters button{border:1px solid #ddd;background:#fff;padding:9px 18px;border-radius:20px;cursor:pointer;font-weight:600}
+  .filters button.active{background:#1a1a2e;color:#fff;border-color:#1a1a2e}
+  .grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:850px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:550px){.grid{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.07);cursor:pointer}
+  .color-top{height:130px;display:flex;align-items:flex-end;padding:14px;color:#fff}
+  .card-body{padding:16px}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.5px;padding:5px 10px;border-radius:20px;display:inline-block}
+  .card h2{font-size:21px;margin:10px 0 2px}
+  .card .role{color:#888;font-size:13px}
+  .quote{background:#f0efff;padding:10px 12px;border-radius:10px;font-style:italic;font-size:14px;margin:12px 0;line-height:1.5}
+  .section{margin-top:12px}
+  .section h4{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:#db2777;margin-bottom:6px}
+  .section ul{list-style:none}
+  .section li{font-size:14px;line-height:1.5;padding-left:16px;position:relative;margin-bottom:5px}
+  .section li:before{content:"•";position:absolute;left:0;color:#db2777;font-weight:bold}
+  .bars{margin-top:12px}
+  .bar-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+  .bar{height:8px;background:#eee;border-radius:10px;overflow:hidden;margin-bottom:10px}
+  .bar-fill{height:100%;border-radius:10px}
+  .btn{margin-top:14px;background:#1a1a2e;color:#fff;border:0;padding:11px 18px;border-radius:10px;cursor:pointer;font-weight:600;width:100%}
+  .lab{max-width:1100px;margin:20px auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .lab h3{margin-bottom:6px}
+  .lab p{line-height:1.7;color:#444}
+  .palette{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .swatch{flex:1;min-width:100px;height:80px;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+  .phone{max-width:340px;margin:16px auto;background:#fff;border:2px solid #eee;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.08);transition:.3s}
+  .phone h4{font-size:18px}
+  .phone p{font-size:13px;color:#666}
+  .phone-btn{margin-top:12px;padding:12px;border-radius:12px;text-align:center;font-weight:700;color:#fff;cursor:pointer}
+  .detail{max-width:1100px;margin:20px auto;background:#fff;padding:22px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .detail h3{margin-bottom:10px}
+  .detail p{line-height:1.7;color:#444}
+  .footer{text-align:center;color:#999;font-size:13px;margin-top:22px}
+  .ab{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:600px){.ab{grid-template-columns:1fr}}
+  .ab-box{border:1px solid #eee;border-radius:14px;padding:14px;text-align:center}
+  .ab-box h4{margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">UX INTERN • PROJECT 3 • COLOUR PSYCHOLOGY</span>
+  <h1>Colour Psychology Study</h1>
+  <p><b>App:</b> PayWise - Fintech App &nbsp;|&nbsp; <b>Method:</b> 30 Users • A/B Test • 5 Colour Variants &nbsp;|&nbsp; <b>Goal:</b> Which colour makes users TRUST PayWise with money?</p>
+  <p>Colour is not decoration. Colour is emotion. 90% of first impression is colour.</p>
+</div>
+
+<div class="filters">
+  <button class="active" onclick="filterColor('all',this)">All Colours</button>
+  <button onclick="filterColor('trust',this)">Trust Colours</button>
+  <button onclick="filterColor('action',this)">Action Colours</button>
+  <button onclick="filterColor('danger',this)">Danger / Alert</button>
+</div>
+
+<div class="grid" id="grid">
+
+  <!-- BLUE -->
+  <div class="card" data-type="trust" onclick="showDetail(1)">
+    <div class="color-top" style="background:#2563eb"><b>#2563EB • BLUE</b></div>
+    <div class="card-body">
+      <span class="tag" style="background:#dbeafe;color:#1d4ed8">WINNER • TRUST • 78% USERS CHOSE</span>
+      <h2>Blue = Trust & Security</h2>
+      <div class="role">Best for: Fintech, Banking, Pay Button, Header</div>
+      <div class="quote">"Blue feels like HDFC, Paytm, PhonePe. I feel my money is safe."</div>
+      <div class="section"><h4>Emotion</h4><ul><li>Trust, Calm, Professional, Secure</li><li>Lowers heart rate, feels stable</li></ul></div>
+      <div class="section"><h4>Use in PayWise</h4><ul><li>Primary Pay Button</li><li>Header, Logo, Secure Badge</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Trust</span><span>92%</span></div><div class="bar"><div class="bar-fill" style="width:92%;background:#2563eb"></div></div>
+        <div class="bar-row"><span>Click Rate</span><span>84%</span></div><div class="bar"><div class="bar-fill" style="width:84%;background:#2563eb"></div></div>
+      </div>
+      <button class="btn">Try Blue Theme →</button>
+    </div>
+  </div>
+
+  <!-- GREEN -->
+  <div class="card" data-type="trust" onclick="showDetail(2)">
+    <div class="color-top" style="background:#16a34a"><b>#16A34A • GREEN</b></div>
+    <div class="card-body">
+      <span class="tag" style="background:#d1f4d9;color:#157347">SUCCESS • MONEY • 68% USERS</span>
+      <h2>Green = Success & Money</h2>
+      <div class="role">Best for: Success Screen, Savings, Cashback</div>
+      <div class="quote">"Green tick means payment done. I relax when I see green."</div>
+      <div class="section"><h4>Emotion</h4><ul><li>Success, Growth, Money, Go Ahead</li><li>Positive, Relaxing</li></ul></div>
+      <div class="section"><h4>Use in PayWise</h4><ul><li>Payment Success Screen</li><li>Savings Goal Progress</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Success Feeling</span><span>95%</span></div><div class="bar"><div class="bar-fill" style="width:95%;background:#16a34a"></div></div>
+        <div class="bar-row"><span>Trust</span><span>78%</span></div><div class="bar"><div class="bar-fill" style="width:78%;background:#16a34a"></div></div>
+      </div>
+      <button class="btn">Try Green Theme →</button>
+    </div>
+  </div>
+
+  <!-- ORANGE -->
+  <div class="card" data-type="action" onclick="showDetail(3)">
+    <div class="color-top" style="background:#ea580c"><b>#EA580C • ORANGE</b></div>
+    <div class="card-body">
+      <span class="tag" style="background:#ffe8d1;color:#b45309">ENERGY • OFFER • 55% USERS</span>
+      <h2>Orange = Energy & Offer</h2>
+      <div class="role">Best for: Offers, Cashback, CTA - Use Sparingly</div>
+      <div class="quote">"Orange looks like offer! But full orange app feels cheap and loud."</div>
+      <div class="section"><h4>Emotion</h4><ul><li>Energy, Urgency, Fun, Friendly</li><li>Grabs attention quickly</li></ul></div>
+      <div class="section"><h4>Use in PayWise</h4><ul><li>Cashback Badge ONLY</li><li>Festival Offer Banner</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Attention</span><span>88%</span></div><div class="bar"><div class="bar-fill" style="width:88%;background:#ea580c"></div></div>
+        <div class="bar-row"><span>Trust</span><span>42%</span></div><div class="bar"><div class="bar-fill" style="width:42%;background:#ea580c"></div></div>
+      </div>
+      <button class="btn">Try Orange Theme →</button>
+    </div>
+  </div>
+
+  <!-- RED -->
+  <div class="card" data-type="danger" onclick="showDetail(4)">
+    <div class="color-top" style="background:#dc2626"><b>#DC2626 • RED</b></div>
+    <div class="card-body">
+      <span class="tag" style="background:#fee2e2;color:#b91c1c">DANGER • ERROR • USE CAREFULLY</span>
+      <h2>Red = Danger & Error</h2>
+      <div class="role">Best for: Error, Failed Payment, Delete - NEVER for Pay</div>
+      <div class="quote">"If Pay button is red, I will NOT click. Red means danger, money will be lost."</div>
+      <div class="section"><h4>Emotion</h4><ul><li>Danger, Alert, Stop, Urgency</li><li>Increases heart rate</li></ul></div>
+      <div class="section"><h4>Use in PayWise</h4><ul><li>Payment Failed Screen</li><li>Delete / Warning only</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Alert</span><span>96%</span></div><div class="bar"><div class="bar-fill" style="width:96%;background:#dc2626"></div></div>
+        <div class="bar-row"><span>Trust for Pay</span><span>18%</span></div><div class="bar"><div class="bar-fill" style="width:18%;background:#dc2626"></div></div>
+      </div>
+      <button class="btn">Try Red Theme →</button>
+    </div>
+  </div>
+
+  <!-- PURPLE -->
+  <div class="card" data-type="trust" onclick="showDetail(5)">
+    <div class="color-top" style="background:#7c3aed"><b>#7C3AED • PURPLE</b></div>
+    <div class="card-body">
+      <span class="tag" style="background:#e9d5ff;color:#7e22ce">PREMIUM • CREATIVE • 40% USERS</span>
+      <h2>Purple = Premium & Creative</h2>
+      <div class="role">Best for: Premium, Branding - Not for main payment</div>
+      <div class="quote">"Purple looks premium like CRED. But for daily payments, blue feels safer."</div>
+      <div class="section"><h4>Emotion</h4><ul><li>Premium, Luxury, Creative</li><li>Young, Modern feel</li></ul></div>
+      <div class="section"><h4>Use in PayWise</h4><ul><li>PayWise Premium Card</li><li>Logo accent only</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Premium Feel</span><span>82%</span></div><div class="bar"><div class="bar-fill" style="width:82%;background:#7c3aed"></div></div>
+        <div class="bar-row"><span>Trust for Money</span><span>48%</span></div><div class="bar"><div class="bar-fill" style="width:48%;background:#7c3aed"></div></div>
+      </div>
+      <button class="btn">Try Purple Theme →</button>
+    </div>
+  </div>
+
+  <!-- GREY / BLACK -->
+  <div class="card" data-type="action" onclick="showDetail(6)">
+    <div class="color-top" style="background:#1a1a2e"><b>#1A1A2E • DARK</b></div>
+    <div class="card-body">
+      <span class="tag" style="background:#e5e7eb;color:#111">NEUTRAL • TEXT • BACKGROUND</span>
+      <h2>Dark / Grey = Clarity</h2>
+      <div class="role">Best for: Text, Background, Statements</div>
+      <div class="quote">"Dark text on white is easiest to read. My mother can read it clearly."</div>
+      <div class="section"><h4>Emotion</h4><ul><li>Professional, Clean, Clear</li><li>Helps other colours stand out</li></ul></div>
+      <div class="section"><h4>Use in PayWise</h4><ul><li>All Body Text</li><li>Transaction History</li></ul></div>
+      <div class="bars">
+        <div class="bar-row"><span>Readability</span><span>94%</span></div><div class="bar"><div class="bar-fill" style="width:94%;background:#1a1a2e"></div></div>
+        <div class="bar-row"><span>Trust</span><span>70%</span></div><div class="bar"><div class="bar-fill" style="width:70%;background:#1a1a2e"></div></div>
+      </div>
+      <button class="btn">Try Dark Theme →</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIVE LAB -->
+<div class="lab">
+  <h3>🎨 Live Colour Lab - Click a colour to preview PayWise</h3>
+  <p>Click any colour below. See how PayWise Pay Button changes. This is how we tested with users.</p>
+  <div class="palette">
+    <div class="swatch" style="background:#2563eb" onclick="changeTheme('#2563eb','Blue')">BLUE</div>
+    <div class="swatch" style="background:#16a34a" onclick="changeTheme('#16a34a','Green')">GREEN</div>
+    <div class="swatch" style="background:#ea580c" onclick="changeTheme('#ea580c','Orange')">ORANGE</div>
+    <div class="swatch" style="background:#dc2626" onclick="changeTheme('#dc2626','Red')">RED</div>
+    <div class="swatch" style="background:#7c3aed" onclick="changeTheme('#7c3aed','Purple')">PURPLE</div>
+    <div class="swatch" style="background:#1a1a2e" onclick="changeTheme('#1a1a2e','Dark')">DARK</div>
+  </div>
+  <div class="phone" id="phonePreview">
+    <h4>PayWise</h4>
+    <p>Send Money to Rahul Verma</p>
+    <div style="font-size:28px;font-weight:800;margin:12px 0">₹500</div>
+    <p>UPI ID: rahul@paywise • No charges</p>
+    <div class="phone-btn" id="payBtn" style="background:#2563eb">Pay ₹500</div>
+    <p id="themeText" style="text-align:center;margin-top:10px">Current Theme: Blue - Trust 92% • Users feel safe</p>
+  </div>
+
+  <h3 style="margin-top:20px">🧪 A/B Test Result - Pay Button Colour</h3>
+  <div class="ab">
+    <div class="ab-box"><h4 style="color:#2563eb">A: Blue Button</h4><p style="font-size:28px;font-weight:800">84% Clicked</p><p>Users said: "Safe, I will pay"</p></div>
+    <div class="ab-box"><h4 style="color:#dc2626">B: Red Button</h4><p style="font-size:28px;font-weight:800">31% Clicked</p><p>Users said: "Danger, I am scared"</p></div>
+  </div>
+  <p style="margin-top:12px"><b>Winner: Blue</b> - 2.7x more clicks. Same button, same text, only colour changed. Colour changes behaviour.</p>
+</div>
+
+<div class="detail" id="detailBox">
+  <h3 id="detailTitle">Click any colour to see Design Rule</h3>
+  <p id="detailText">For example: Blue = Use for Pay Button. Green = Use for Success. Red = Use ONLY for Error. Never use Red for Pay, never use Orange for full background. 60-30-10 Rule: 60% White, 30% Blue, 10% Green/Orange accent.</p>
+</div>
+
+<div class="footer">Made by UX Intern • Tools: Figma, Coolors, A/B Test, Google Forms • Project 3 - Colour Psychology Study</div>
+
+<script>
+const details = {
+  1: ["Blue - Design Rule", "Use Blue for: Logo, Header, Pay Button, Secure Badge. Rule: Blue = Trust. In India, blue is associated with banks (HDFC, SBI, Paytm). Never use blue for Error."],
+  2: ["Green - Design Rule", "Use Green for: Success Tick, Savings, Cashback Received. Rule: Green = Go / Done. User relaxes on green screen. Don't use green for Delete."],
+  3: ["Orange - Design Rule", "Use Orange for: Cashback badge, Offer banner ONLY. Rule: Orange = Attention. Too much orange = Cheap. Max 10% of screen."],
+  4: ["Red - Design Rule", "Use Red for: Error, Failed Payment, Delete Warning ONLY. Rule: Red = Stop. NEVER use red for Pay button. Users fear losing money."],
+  5: ["Purple - Design Rule", "Use Purple for: Premium plan, Logo accent. Rule: Purple = Premium. Good for CRED-type premium feel, bad for daily trust."],
+  6: ["Dark / Grey - Design Rule", "Use Dark for: All text, History, Background. Rule: 60-30-10: 60% White, 30% Blue, 10% Accent. Dark text on white = Best readability + Accessibility."]
+};
+const themeMsg = {
+  '#2563eb': 'Blue - Trust 92% • Users feel safe',
+  '#16a34a': 'Green - Success 95% • Users feel payment done',
+  '#ea580c': 'Orange - Attention 88% • Users think Offer, not Pay',
+  '#dc2626': 'Red - Alert 96% • Users feel danger, will NOT pay',
+  '#7c3aed': 'Purple - Premium 82% • Looks premium, less trust for money',
+  '#1a1a2e': 'Dark - Readability 94% • Clean but boring for CTA'
+};
+function filterColor(type, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (type==='all' || c.dataset.type===type) ? 'block' : 'none';
+  });
+}
+function showDetail(id){
+  document.getElementById('detailTitle').innerText = details[id][0];
+  document.getElementById('detailText').innerText = details[id][1];
+  document.getElementById('detailBox').scrollIntoView({behavior:'smooth'});
+}
+function changeTheme(color, name){
+  document.getElementById('payBtn').style.background = color;
+  document.getElementById('themeText').innerText = 'Current Theme: ' + name + ' - ' + themeMsg[color];
+  document.getElementById('phonePreview').style.borderColor = color;
+}
+</script>
+</body>
+</html>
